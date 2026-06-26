@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bronkos Geschaeftsideen â Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#f8f7f4;--card:#fff;--text:#1a1a1a;--text2:#666;--text3:#999;--border:#e5e4e0;
+--green:#1D9E75;--green-bg:#E1F5EE;--green-text:#085041;
+--amber:#BA7517;--amber-bg:#FAEEDA;--amber-text:#633806;
+--gray:#888780;--gray-bg:#F1EFE8;--gray-text:#444441;
+--red:#E24B4A;--red-bg:#FCEBEB;--red-text:#791F1F;
+--blue:#378ADD;--blue-bg:#E6F1FB;--blue-text:#0C447C;
+}
+@media(prefers-color-scheme:dark){
+:root{
+--bg:#1a1a1a;--card:#242424;--text:#e8e8e8;--text2:#aaa;--text3:#777;--border:#333;
+--green:#5DCAA5;--green-bg:#04342C;--green-text:#9FE1CB;
+--amber:#EF9F27;--amber-bg:#412402;--amber-text:#FAC775;
+--gray:#B4B2A9;--gray-bg:#2C2C2A;--gray-text:#D3D1C7;
+--red:#F09595;--red-bg:#501313;--red-text:#F7C1C1;
+--blue:#85B7EB;--blue-bg:#042C53;--blue-text:#B5D4F4;
+}
+}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);padding:2rem;max-width:900px;margin:0 auto;line-height:1.6}
+h1{font-size:22px;font-weight:600;margin-bottom:4px}
+.subtitle{font-size:14px;color:var(--text2);margin-bottom:2rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:2rem}
+.stat{background:var(--card);border:0.5px solid var(--border);border-radius:12px;padding:1rem;text-align:center}
+.stat-num{font-size:28px;font-weight:600}
+.stat-label{font-size:12px;color:var(--text2);margin-top:2px}
+.group{margin-bottom:2.5rem}
+.group-header{font-size:12px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.card{background:var(--card);border:0.5px solid var(--border);border-radius:12px;padding:1.25rem;margin-bottom:12px;transition:box-shadow 0.2s}
+.card:hover{box-shadow:0 2px 12px rgba(0,0,0,0.06)}
+.card.prio1{border-left:4px solid var(--green)}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.card-title{font-size:16px;font-weight:600;flex:1}
+.card-date{font-size:12px;color:var(--text3);white-space:nowrap;margin-top:2px}
+.card-desc{font-size:13px;color:var(--text2);margin:8px 0 12px;line-height:1.5}
+.blocker{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:8px;margin-bottom:10px;font-size:13px;line-height:1.5}
+.blocker i{font-size:18px;flex-shrink:0;margin-top:1px}
+.blocker-red{background:var(--red-bg);color:var(--red-text)}
+.blocker-amber{background:var(--amber-bg);color:var(--amber-text)}
+.blocker-blue{background:var(--blue-bg);color:var(--blue-text)}
+.blocker-green{background:var(--green-bg);color:var(--green-text)}
+.blocker-label{font-weight:600;margin-right:4px}
+.steps{margin-top:10px}
+.steps-toggle{font-size:12px;color:var(--blue);cursor:pointer;border:none;background:none;font-family:inherit;display:flex;align-items:center;gap:4px}
+.steps-toggle:hover{text-decoration:underline}
+.steps-list{display:none;margin-top:8px;padding-left:0;list-style:none}
+.steps-list.open{display:block}
+.steps-list li{font-size:13px;color:var(--text2);padding:4px 0;padding-left:16px;position:relative;line-height:1.5}
+.steps-list li::before{content:"";position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;border:1.5px solid var(--border)}
+.steps-list li:first-child::before{background:var(--green);border-color:var(--green)}
+.badge{font-size:11px;padding:3px 10px;border-radius:6px;font-weight:600;display:inline-block;margin-bottom:6px}
+.badge-prio{background:var(--green-bg);color:var(--green-text)}
+.card-links{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.card-links a{font-size:12px;color:var(--blue);text-decoration:none;padding:4px 12px;border:0.5px solid var(--border);border-radius:6px;display:flex;align-items:center;gap:4px;transition:background 0.15s}
+.card-links a:hover{background:var(--blue-bg)}
+.meta{display:flex;gap:16px;margin-top:8px}
+.meta-item{font-size:12px;color:var(--text3);display:flex;align-items:center;gap:4px}
+.updated{text-align:center;font-size:12px;color:var(--text3);margin-top:2rem;padding-top:1rem;border-top:0.5px solid var(--border)}
+@media(max-width:600px){
+.stats{grid-template-columns:repeat(2,1fr)}
+body{padding:1rem}
+}
+</style>
+</head>
+<body>
+
+<h1>Bronkos Geschaeftsideen</h1>
+<p class="subtitle">13 Projekte â Stand 26. Juni 2026</p>
+
+<div class="stats">
+<div class="stat"><div class="stat-num">13</div><div class="stat-label">Gesamt</div></div>
+<div class="stat"><div class="stat-num" style="color:var(--green)">4</div><div class="stat-label">Aktiv</div></div>
+<div class="stat"><div class="stat-num" style="color:var(--amber)">7</div><div class="stat-label">Pausiert</div></div>
+<div class="stat"><div class="stat-num" style="color:var(--gray)">2</div><div class="stat-label">Idee</div></div>
+</div>
+
+<!-- AKTIV -->
+<div class="group">
+<div class="group-header"><span class="dot" style="background:var(--green)"></span> Aktiv</div>
+
+<!-- SERGE -->
+<div class="card prio1">
+<div class="card-top">
+<div>
+<span class="badge badge-prio"><i class="ti ti-star" style="font-size:12px" aria-hidden="true"></i> Prio 1</span>
+<div class="card-title">Serge â KI-Baukasten fuer lokale Betriebe</div>
+</div>
+<span class="card-date">26.06.2026</span>
+</div>
+<div class="card-desc">Modularer Baukasten (Chat + Sterne + Seite + Rueckholer) fuer Friseur, Gastro, Handwerk. Telegram-Agent laeuft, Website v3+v4 live. Bronko=Technik, Kumpel=Vertrieb.</div>
+<div class="blocker blocker-amber">
+<i class="ti ti-alert-triangle" aria-hidden="true"></i>
+<div><span class="blocker-label">Engpass:</span> Gemini Free-Tier (20 Anfragen/Tag) reicht nicht fuer echte Beta-Kunden. Bronko hat nur PayPal, keine Kreditkarte â Debit/virtuelle Karte oder DSGVO-konforme EU-Alternative noetig.</div>
+</div>
+<div class="blocker blocker-blue">
+<i class="ti ti-arrow-right" aria-hidden="true"></i>
+<div><span class="blocker-label">Aktueller Schritt:</span> v4-Webseite fertigstellen (Bausteine-Sektionen, Serge-Sterne-Bereich, Abschluss-CTA), dann Kumpel fuer ersten Vertriebs-Pitch briefen.</div>
+</div>
+<div class="steps">
+<button class="steps-toggle" onclick="toggleSteps(this)"><i class="ti ti-list" style="font-size:14px" aria-hidden="true"></i> Alle Schritte anzeigen</button>
+<ul class="steps-list">
+<li>v4-Webseite fertigstellen</li>
+<li>Echte Impressums-/Datenschutz-Daten eintragen</li>
+<li>Gemini-Bezahllimit loesen</li>
+<li>Kumpel briefen + Pitch mit Live-Link</li>
+<li>3-5 Laeden fuer kostenlose Beta gewinnen</li>
+<li>WhatsApp-Integration zu Telegram hinzufuegen</li>
+</ul>
+</div>
+<div class="card-links">
+<a href="https://mio2322.github.io/serge/v4/" target="_blank"><i class="ti ti-world" style="font-size:14px" aria-hidden="true"></i> Website v4</a>
+<a href="https://mio2322.github.io/serge/" target="_blank"><i class="ti ti-world" style="font-size:14px" aria-hidden="true"></i> Website v3</a>
+<a href="https://t.me/serge_weber_bot" target="_blank"><i class="ti ti-brand-telegram" style="font-size:14px" aria-hidden="true"></i> Bot Demo</a>
+</div>
+<div class="meta"><span class="meta-item"><i class="ti ti-file" style="font-size:14px" aria-hidden="true"></i> 2 Dateien</span></div>
+</div>
+
+<!-- 34a -->
+<div class="card">
+<div class="card-top">
+<div class="card-title">Â§34a Lernapp</div>
+<span class="card-date">24.04.2026</span>
+</div>
+<div class="card-desc">AI-Lernapp fuer die IHK-Sachkundepruefung. Coach "Dieter", 509 Pruefungsfragen, 8 Sprachen, PWA live auf GitHub Pages (V8).</div>
+<div class="blocker blocker-blue">
+<i class="ti ti-arrow-right" aria-hidden="true"></i>
+<div><span class="blocker-label">Aktueller Schritt:</span> Pruefungsboegen (4x82 Fragen) als realistische Pruefungssimulation einbauen.</div>
+</div>
+<div class="blocker blocker-amber">
+<i class="ti ti-alert-triangle" aria-hidden="true"></i>
+<div><span class="blocker-label">Engpass:</span> Schwierigkeitsgrad-Diagnose kommt aus Pruefungsboegen statt Themengebieten â verzerrt das adaptive System.</div>
+</div>
+<div class="steps">
+<button class="steps-toggle" onclick="toggleSteps(this)"><i class="ti ti-list" style="font-size:14px" aria-hidden="true"></i> Alle Schritte anzeigen</button>
+<ul class="steps-list">
+<li>Pruefungsboegen als Simulation einbauen</li>
+<li>YouTube-Videos den Themengebieten zuordnen</li>
+<li>Schwierigkeitsgrad-Problem loesen</li>
+<li>Claude API als Backend (statt Gemini)</li>
+<li>Bronko: Â§34a Pruefung bei IHK anmelden</li>
+</ul>
+</div>
+<div class="meta"><span class="meta-item"><i class="ti ti-file" style="font-size:14px" aria-hidden="true"></i> 14 Dateien</span></div>
+</div>
+
+<!-- HEMDEN -->
+<div class="card">
+<div class="card-top">
+<div class="card-title">We All Dream of Peace (Hemden)</div>
+<span class="card-date">23.04.2026</span>
+</div>
+<div class="card-desc">Hemden mit versteckten Nationalfarben. Domains gesichert, Hersteller in Tuerkei + Bangladesh identifiziert. Pilot: DE+TR, 100-150 Stueck.</div>
+<div class="blocker blocker-red">
+<i class="ti ti-hand-stop" aria-hidden="true"></i>
+<div><span class="blocker-label">Blocker:</span> Noch keine Hersteller-Anfragen gesendet â Samples muessen bestellt werden bevor irgendwas weitergeht.</div>
+</div>
+<div class="blocker blocker-blue">
+<i class="ti ti-arrow-right" aria-hidden="true"></i>
+<div><span class="blocker-label">Aktueller Schritt:</span> Anfragen an 5 Hersteller senden (ERTEN, Sartello, DORA, Eve Group, ExploreTex) und Samples bestellen.</div>
+</div>
+<div class="steps">
+<button class="steps-toggle" onclick="toggleSteps(this)"><i class="ti ti-list" style="font-size:14px" aria-hidden="true"></i> Alle Schritte anzeigen</button>
+<ul class="steps-list">
+<li>Hersteller-Anfragen absenden</li>
+<li>Samples bestellen (~50-100 EUR/Hersteller)</li>
+<li>Firmierung klaeren (UG, Einzelunternehmen)</li>
+<li>Social Media Handles sichern</li>
+<li>Influencer-Strategie festlegen</li>
+</ul>
+</div>
+<div class="meta"><span class="meta-item"><i class="ti ti-file" style="font-size:14px" aria-hidden="true"></i> 8 Dateien</span></div>
+</div>
+
+<!-- PINGLIGHT -->
+<div class="card">
+<div class="card-top">
+<div class="card-title">PingLight (Tischtennislampe)</div>
+<span class="card-date">13.04.2026</span>
+</div>
+<div class="card-desc">Mobile LED-Beleuchtung fuer Outdoor-TT-Platten. Materialkosten 5-10 EUR, VK 39-59 EUR. Kickstarter Oktober 2026.</div>
+<div class="blocker blocker-amber">
+<i class="ti ti-alert-triangle" aria-hidden="true"></i>
+<div><span class="blocker-label">Engpass:</span> Anfrage an M&amp;F Optoelectronics noch nicht gesendet â ohne Hersteller-Feedback kein Prototyp in Serienqualitaet.</div>
+</div>
+<div class="blocker blocker-blue">
+<i class="ti ti-arrow-right" aria-hidden="true"></i>
+<div><span class="blocker-label">Aktueller Schritt:</span> E-Mail an M&amp;F senden + parallel Prototyp-Teile bestellen (unter 20 EUR).</div>
+</div>
+<div class="steps">
+<button class="steps-toggle" onclick="toggleSteps(this)"><i class="ti ti-list" style="font-size:14px" aria-hidden="true"></i> Alle Schritte anzeigen</button>
+<ul class="steps-list">
+<li>Anfrage an M&amp;F Optoelectronics senden</li>
+<li>Prototyp-Teile bestellen</li>
+<li>Gooseneck vs. Kugelkopf testen</li>
+<li>Feldtest an Berliner Outdoor-Platten</li>
+<li>Kickstarter-Kampagne vorbereiten (Okt 2026)</li>
+</ul>
+</div>
+<div class="meta"><span class="meta-item"><i class="ti ti-file" style="font-size:14px" aria-hidden="true"></i> 5 Dateien</span></div>
+</div>
+</div>
+
+<!-- PAUSIERT -->
+<div class="group">
+<div class="group-header"><span class="dot" style="background:var(--amber)"></span> Pausiert</div>
+
+<div class="card">
+<div class="card-top">
+<div class="card-title">Custom Mac Keyboard</div>
+<span class="card-date">26.03.2026</span>
+</div>
+<div class="card-desc">Premium Keyboard mit MEMS-Mikrofon + Touch ID. Kickstarter geplant. VK 249-349 EUR.</div>
+<div class="blocker blocker-red">
+<i class="ti ti-hand-stop" aria-hidden="true"></i>
+<div><span class="blocker-label">Blocker:</span> Keine Antwort von PC-100 seit Feb 2026. Ohne Hersteller geht nichts weiter.</div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-top">
+<div class="card-title">Coffee Bike</div>
+<span class="card-date">26.03.2026</span>
+</div>
+<div class="card-desc">Coffee Bike mit Barista-Partner als UG. ONO Pioneers Edition als Basis.</div>
+<div class="blocker blocker-red">
+<i class="ti ti-hand-stop" aria-hidden="true"></i>
+<div><span class="blocker-label">Blocker:</span> Kaffee steht NICHT auf der erlaubten Warenliste fuer mobile Verkaufsfahrzeuge in Berlin (Â§11 BerlStrG). Ordnungsamt muss kontaktiert werden.</div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-top">
+<div class="card-title">Hunde Accessoires Brand</div>
+<span class="card-date">26.03.2026</span>
+</div>
+<div class="card-desc">Influencer-First Hunde-Accessoires, 50/50 Profit-Split. Produktion China.</div>
+<div class="blocker blocker-amber">
+<i class="ti ti-alert-triangle" aria-hidden="true"></i>
+<div><span class="blocker-label">Engpass:</span> Noch keine Influencer recherchiert, keine Produzenten kontaktiert. Braucht Zeitinvestment fuer Recherche.</div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-top">
+<div class="card-title">Outtside (Tischtennis-Brand)</div>
+<span class="card-date">26.03.2026</span>
+</div>
+<div class="card-desc">TT-Lifestyle-Brand. All-Black Schlaeger. Einstieg ab 500 EUR.</div>
+<div class="blocker blocker-red">
+<i class="ti ti-hand-stop" aria-hidden="true"></i>
+<div><span class="blocker-label">Blocker:</span> Keine Antwort von Hangzhou Wells Sport. Neue Hersteller muessen kontaktiert werden.</div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-top">
+<div class="card-title">Mobiler Monitorstaender</div>
+<span class="card-date">26.03.2026</span>
+</div>
+<div class="card-desc">Freistehender Monitorstaender auf rollbarer Basis. VESA-Mount. Sweet Spot 200-400 USD.</div>
+<div class="blocker blocker-amber">
+<i class="ti ti-alert-triangle" aria-hidden="true"></i>
+<div><span class="blocker-label">Engpass:</span> Braucht physischen Prototyp â Design-Skizzen und Alibaba-Bestellung stehen aus.</div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-top">
+<div class="card-title">Schreibtischstuhl mit Tisch</div>
+<span class="card-date">26.03.2026</span>
+</div>
+<div class="card-desc">Stuhl mit ausziehbarem Tisch (Fahrradrohr-Teleskop). Prototyp fuer 30-50 EUR baubar.</div>
+<div class="blocker blocker-amber">
+<i class="ti ti-alert-triangle" aria-hidden="true"></i>
+<div><span class="blocker-label">Engpass:</span> Braucht physischen Prototyp â Fahrradrohre kaufen und am eigenen Haider BioSwing testen. Ein Nachmittag Arbeit.</div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-top">
+<div class="card-title">Uber Fleet Owner</div>
+<span class="card-date">26.03.2026</span>
+</div>
+<div class="card-desc">Mietwagenunternehmen als Fleet Owner. Hoher Kapitaleinsatz, alle Zahlen widersprÃ¼chlich.</div>
+<div class="blocker blocker-red">
+<i class="ti ti-hand-stop" aria-hidden="true"></i>
+<div><span class="blocker-label">Blocker:</span> Keine echten Fahrer-Daten. Alle Internet-Zahlen widersprÃ¼chlich (Uber-Marketing vs. Taxi-Lobby). Ohne Validierung = Spekulation.</div>
+</div>
+</div>
+</div>
+
+<!-- IDEE -->
+<div class="group">
+<div class="group-header"><span class="dot" style="background:var(--gray)"></span> Idee</div>
+
+<div class="card">
+<div class="card-top">
+<div class="card-title">Ghost Kitchen</div>
+<span class="card-date">01.04.2026</span>
+</div>
+<div class="card-desc">Cloud Kitchen ueber Lieferando. Multi-Brand-Konzept. Break-even bei 10-20 Bestellungen/Tag.</div>
+<div class="blocker blocker-amber">
+<i class="ti ti-alert-triangle" aria-hidden="true"></i>
+<div><span class="blocker-label">Engpass:</span> Konzept noch nicht mit Freund besprochen (Wer macht was? Wie viel Zeit?). Ohne Partnerklarheit kein naechster Schritt.</div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-top">
+<div class="card-title">MPU Lernapp</div>
+<span class="card-date">26.03.2026</span>
+</div>
+<div class="card-desc">AI-MPU-Vorbereitung mit Gespraechssimulation. 100k MPU/Jahr, 43% Durchfallquote.</div>
+<div class="blocker blocker-amber">
+<i class="ti ti-alert-triangle" aria-hidden="true"></i>
+<div><span class="blocker-label">Engpass:</span> Bewusst geparkt â startet erst wenn Â§34a Lernapp stabil laeuft. Abhaengigkeit.</div>
+</div>
+</div>
+</div>
+
+<div class="updated">Zuletzt aktualisiert: 26. Juni 2026 â Datei: Geschaeftsideen/dashboard.html</div>
+
+<script>
+function toggleSteps(btn){
+const list=btn.nextElementSibling;
+list.classList.toggle('open');
+btn.innerHTML=list.classList.contains('open')
+?'<i class="ti ti-list" style="font-size:14px" aria-hidden="true"></i> Schritte ausblenden'
+:'<i class="ti ti-list" style="font-size:14px" aria-hidden="true"></i> Alle Schritte anzeigen';
+}
+</script>
+</body>
+</html>
